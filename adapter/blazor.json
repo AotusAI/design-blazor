@@ -1,0 +1,106 @@
+{
+  "id": "blazor",
+  "name": "Blazor",
+  "version": "1.0.0",
+  "tier": 3,
+  "beats": [
+    "aspnet-razor",
+    "html-tailwind"
+  ],
+  "description": "Blazor Web Apps (server and WebAssembly render modes).",
+  "detect": {
+    "files": [
+      "**/*.razor",
+      "Components/App.razor",
+      "App.razor",
+      "**/*.csproj"
+    ],
+    "dotnet": [
+      "Microsoft.NET.Sdk.BlazorWebAssembly",
+      "Microsoft.AspNetCore.Components.WebAssembly",
+      "Microsoft.AspNetCore.Components.WebAssembly.Server"
+    ],
+    "requireFiles": [
+      "**/*.razor"
+    ],
+    "excludeFiles": [
+      "umbraco/**"
+    ],
+    "weights": {
+      "file": 0.25,
+      "dep": 0.4
+    }
+  },
+  "devServer": {
+    "command": "dotnet watch run",
+    "url": "http://localhost:5000",
+    "timeoutSec": 180,
+    "env": {
+      "ASPNETCORE_ENVIRONMENT": "Development",
+      "ASPNETCORE_URLS": "http://localhost:5000"
+    }
+  },
+  "mapping": [
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "Components/**/*.razor",
+      "Shared/**/*.razor",
+      "Pages/**/*.razor"
+    ],
+    "exclude": [
+      "**/_Imports.razor"
+    ],
+    "kind": "razor-component"
+  },
+  "styling": [
+    {
+      "glob": "*.razor",
+      "kind": "template-class"
+    },
+    {
+      "glob": "*.razor.css",
+      "kind": "css"
+    }
+  ],
+  "tokenSinks": [
+    {
+      "kind": "css-vars",
+      "path": "wwwroot/app.css"
+    }
+  ],
+  "stripCheck": {
+    "build": [
+      "dotnet publish -c Release -o publish"
+    ],
+    "outputGlobs": [
+      "publish/wwwroot/**/*.{html,js,css}"
+    ]
+  },
+  "promote": {
+    "routeFile": "Components/Pages/{name}.razor",
+    "indexFile": "Components/Pages/Home.razor",
+    "componentFile": "Components/Shared/{name}.razor",
+    "assetDir": "wwwroot/assets/",
+    "assetUrl": "assets/",
+    "fontDir": "wwwroot/fonts/",
+    "fontInstall": "font-face",
+    "fontCss": "wwwroot/fonts.css",
+    "motion": "css",
+    "rules": "Write a component with @page \"/{kebab}\" for a route. Put styles in Name.razor.css. Reuse components from components.json."
+  },
+  "readOnly": [
+    {
+      "glob": "bin/**",
+      "message": "Build output is generated."
+    },
+    {
+      "glob": "obj/**",
+      "message": "Build output is generated."
+    }
+  ],
+  "editRulesFile": "skills/blazor-design/SKILL.md"
+}
