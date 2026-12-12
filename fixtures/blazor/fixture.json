@@ -14,5 +14,18 @@
         }
       ]
     }
-  ]
+  ],
+  "project": {
+    "Acme.csproj": "<Project Sdk=\"Microsoft.NET.Sdk.Web\">\n  <ItemGroup>\n    <PackageReference Include=\"Microsoft.AspNetCore.Components.WebAssembly.Server\" Version=\"9.0.0\" />\n  </ItemGroup>\n</Project>\n",
+    "Components/App.razor": "<!DOCTYPE html>\n<html><body><Routes /></body></html>\n",
+    "Components/Pages/Home.razor": "@page \"/\"\n<h1 class=\"title\">Blazor home heading</h1>\n",
+    "Components/Shared/Counter.razor": "<button class=\"btn\" @onclick=\"Inc\">Count clicks</button>\n@code { int n; void Inc() => n++; }\n",
+    "Program.cs": "var builder = WebApplication.CreateBuilder(args);\n"
+  },
+  "production": {
+    "publish/wwwroot/index.html": "<h1 class=\"title\">Blazor home heading</h1>\n"
+  },
+  "rendered": {
+    "index.html": "<body><h1 id=\"title\" class=\"title\">Blazor home heading</h1><button id=\"btn\" class=\"btn\">Count clicks</button></body>\n"
+  }
 }
